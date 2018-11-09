@@ -1,3 +1,5 @@
-* single check endpoint: `/v1/healthy/check/[CHECK_NAME]`
+* single check endpoint
 
-    example: `curl -v http://localhost:8199/v1/healthy/check/google`
+    `/v1/healthy/check/[CHECK_NAME]`
+
+    `curl -v http://localhost:8199/v1/healthy/check/google`

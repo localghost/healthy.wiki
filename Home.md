@@ -1,4 +1,4 @@
 Welcome to the healthy wiki!
 
-* [[endpoints]]
+* endpoints
   * [[v1|endpoints/v1]]

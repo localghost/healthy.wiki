@@ -5,7 +5,7 @@ server:
 
 checks:
   CHECK_NAME:
-    type: http|tcp
+    type: http|dial
     options(string -> any)
 ```
 
@@ -14,9 +14,11 @@ checks:
 
     `url: URL(string)`
 
-* tcp
+* dial
 
+    `protocol: tcp|udp [tcp]`
     `address: HOST(string):PORT(int)`
+    `timeout: SECONDS(int) [10]
 
 ## Examples
 ```
@@ -28,6 +30,6 @@ checks:
     type: http
     url: http://google.com
   rabbit:
-    type: tcp
+    type: dial
     address: 127.0.0.1:5672
 ```

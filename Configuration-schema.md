@@ -16,9 +16,11 @@ checks:
 
 * dial
 
-    `protocol: tcp|udp [tcp]`
-    `address: HOST(string):PORT(int)`
-    `timeout: SECONDS(int) [10]
+```
+    protocol: tcp|udp [tcp]
+    address: HOST(string):PORT(int)
+    timeout: SECONDS(int) [10]
+```
 
 ## Examples
 ```

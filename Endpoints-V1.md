@@ -4,7 +4,7 @@
 
     `curl -v http://localhost:8199/v1/check/google`
 
-* status of all checks
+* status of all checks (succeeds when all checks succeed)
    
     `/v1/status`
    

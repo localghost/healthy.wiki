@@ -1,11 +1,11 @@
 # General schema
 ```
 server:
-  listen_on: HOST(string):PORT(int)
+  listen_on: HOST(string){:PORT(int)}
 
 checks:
   CHECK_NAME:
-    type: http|dial
+    type: http|dial|command
     options(string -> any)
 ```
 
@@ -18,8 +18,18 @@ checks:
 
 ```
     protocol: tcp|udp [tcp]
-    address: HOST(string):PORT(int)
+    address: HOST(string){:PORT(int)}
     timeout: SECONDS(int) [10]
+```
+
+* command
+
+```
+    command: echo "free form run through shell"
+    command:
+      - echo
+      - "exec form"
+    shell: bash
 ```
 
 ## Examples
@@ -34,4 +44,6 @@ checks:
   rabbit:
     type: dial
     address: 127.0.0.1:5672
+  echo:
+    command: echo "hello world!"
 ```

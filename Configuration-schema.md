@@ -29,7 +29,7 @@ checks:
     command:
       - echo
       - "exec form"
-    shell: bash
+    shell: bash [sh]
 ```
 
 ## Examples

@@ -3,9 +3,13 @@
 server:
   listen_on: HOST(string){:PORT(int)}
 
+checker:
+  interval: TIME_DURATION(string) [10s]
+
 checks:
   CHECK_NAME:
     type: http|dial|command
+    interval: TIME_DURATION(string) [checker.interval]
     options(string -> any)
 ```
 
@@ -19,7 +23,7 @@ checks:
 ```
     protocol: tcp|udp [tcp]
     address: HOST(string){:PORT(int)}
-    timeout: SECONDS(int) [10]
+    timeout: TIME_DURATION(string) [10s]
 ```
 
 * command
@@ -37,6 +41,9 @@ checks:
 server:
   listen_on: 127.0.0.1:8199
 
+checker:
+  interval: 10s
+
 checks:
   google:
     type: http
@@ -46,4 +53,5 @@ checks:
     address: 127.0.0.1:5672
   echo:
     command: echo "hello world!"
+    interval: 1m
 ```

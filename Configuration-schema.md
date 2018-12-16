@@ -4,12 +4,12 @@ server:
   listen_on: HOST(string){:PORT(int)}
 
 checker:
-  interval: TIME_DURATION(string) [10s]
+  interval: INTERVAL(time_duration_string) [10s]
 
 checks:
   CHECK_NAME:
     type: http|dial|command
-    interval: TIME_DURATION(string) [checker.interval]
+    interval: INTERVAL(time_duration_string) [checker.interval]
     options(string -> any)
 ```
 
@@ -23,7 +23,7 @@ checks:
 ```
     protocol: tcp|udp [tcp]
     address: HOST(string){:PORT(int)}
-    timeout: TIME_DURATION(string) [10s]
+    timeout: TIMEOUT(time_duration_string) [10s]
 ```
 
 * command
@@ -51,6 +51,8 @@ checks:
   rabbit:
     type: dial
     address: 127.0.0.1:5672
+    timeout: 5s
+    interval: 30s
   echo:
     command: echo "hello world!"
     interval: 1m

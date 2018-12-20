@@ -8,7 +8,7 @@ checker:
 
 checks:
   CHECK_NAME:
-    type: http|dial|command
+    type: http|dial|command|swarm
     interval: INTERVAL(time_duration_string) [checker.interval]
     options(string -> any)
 ```
@@ -34,6 +34,12 @@ checks:
       - echo
       - "exec form"
     shell: bash [sh]
+```
+
+* swarm (#26)
+```
+    Host: HOST(string){:PORT(int)}|UNIX_SOCKET_PATH(string) [unix:///var/run/docker.sock]
+    Version: API_VERSION(string) [auto]
 ```
 
 ## Examples

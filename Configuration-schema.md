@@ -36,7 +36,7 @@ checks:
     shell: bash [sh]
 ```
 
-* swarm (#26)
+* swarm ([#26](/localghost/healthy/issues/26))
 ```
     Host: HOST(string){:PORT(int)}|UNIX_SOCKET_PATH(string) [unix:///var/run/docker.sock]
     Version: API_VERSION(string) [auto]

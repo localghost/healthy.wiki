@@ -36,6 +36,8 @@ checks:
 ```
     Host: HOST(string){:PORT(int)}|UNIX_SOCKET_PATH(string) [unix:///var/run/docker.sock]
     Version: API_VERSION(string) [auto]
+    Services: LIST_OF_SERVICE_NAMES(list[string]) [all services]
+    MinReplicas: MIN_NUM_OF_RUNNING_REPLICAS(int) [all replicas must be running]
 ```
 
 ## Examples

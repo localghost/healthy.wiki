@@ -3,13 +3,9 @@
 server:
   listen_on: HOST(string){:PORT(int)}
 
-checker:
-  interval: INTERVAL(time_duration_string) [10s]
-
 checks:
   CHECK_NAME:
     type: http|dial|command|swarm
-    interval: INTERVAL(time_duration_string) [checker.interval]
     options(string -> any)
 ```
 
@@ -47,9 +43,6 @@ checks:
 server:
   listen_on: 127.0.0.1:8199
 
-checker:
-  interval: 10s
-
 checks:
   google:
     type: http
@@ -58,8 +51,6 @@ checks:
     type: dial
     address: 127.0.0.1:5672
     timeout: 5s
-    interval: 30s
   echo:
     command: echo "hello world!"
-    interval: 1m
 ```
